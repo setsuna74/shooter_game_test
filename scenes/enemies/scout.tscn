@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3 uid="uid://bob7yqpjwe1a3"]
+
+[ext_resource type="Texture2D" uid="uid://boaec7v3k84fn" path="res://graphics/enemies/scout.png" id="1_i70sm"]
+[ext_resource type="Script" uid="uid://bnetyf27eyrhm" path="res://scenes/enemies/scout.gd" id="1_ns734"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ns734"]
+radius = 58.137768
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_08kc0"]
+radius = 563.99023
+
+[node name="Scout" type="CharacterBody2D" groups=["scouts"]]
+collision_layer = 2
+collision_mask = 11
+script = ExtResource("1_ns734")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(40, 1)
+rotation = 1.5707964
+texture = ExtResource("1_i70sm")
+region_enabled = true
+region_rect = Rect2(13, 10, 155, 203)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ns734")
+
+[node name="AttackArea" type="Area2D" parent="."]
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("CircleShape2D_08kc0")
+
+[node name="ShootPpsition" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="ShootPpsition"]
+position = Vector2(120, -25)
+
+[node name="Marker2D2" type="Marker2D" parent="ShootPpsition"]
+position = Vector2(129, 10)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
+[connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6mvmbg7p6ql8"]
+
+[ext_resource type="Texture2D" uid="uid://dcx0yaaybrwi2" path="res://graphics/objects/wall_lamp.png" id="1_l2aix"]
+[ext_resource type="Texture2D" uid="uid://kllr84ivw5oo" path="res://graphics/lights/textures/circle.png" id="2_0mwir"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_0mwir"]
+polygon = PackedVector2Array(211, -9, 214, -11, 219, -9, 222, -5, 222, 43, 223, 44, 224, 48, 222, 51, 218, 52, 215, 49, 213, 48, 210, 48, 210, -7)
+
+[node name="WallLight" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 11
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-289, -80, -334, -64, -372, -42, -421, 18, -393, 73, 386, 77, 419, 20, 368, -44, 332, -66, 278, -79)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_l2aix")
+region_enabled = true
+region_rect = Rect2(1, 1, 836, 165)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 1, 0.5294118, 1)
+energy = 8.0
+shadow_enabled = true
+texture = ExtResource("2_0mwir")
+texture_scale = 3.0
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_0mwir")
+
+[node name="LightOccluder2D2" type="LightOccluder2D" parent="."]
+scale = Vector2(-1, 1)
+occluder = SubResource("OccluderPolygon2D_0mwir")

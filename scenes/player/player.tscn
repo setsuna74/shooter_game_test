@@ -1,0 +1,84 @@
+[gd_scene load_steps=9 format=3 uid="uid://bytfk3k0l4qmt"]
+
+[ext_resource type="Texture2D" uid="uid://bi631fvh01s44" path="res://graphics/player/player.png" id="1_8afob"]
+[ext_resource type="Script" uid="uid://yokag32s8a10" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://dyw6dwvc4lcyd" path="res://graphics/decals/white.png" id="3_gmlin"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dovo2"]
+radius = 66.0303
+
+[sub_resource type="Gradient" id="Gradient_gmlin"]
+offsets = PackedFloat32Array(0, 0.26397514, 1)
+colors = PackedColorArray(0.69803923, 1, 1, 1, 0.8246377, 1, 1, 0.58074534, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lvxji"]
+gradient = SubResource("Gradient_gmlin")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lvxji"]
+particle_flag_disable_z = true
+spread = 15.0
+initial_velocity_min = 750.0
+initial_velocity_max = 1000.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.79999995
+color = Color(0.4862745, 1, 1, 0.4745098)
+color_ramp = SubResource("GradientTexture1D_lvxji")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_gmlin"]
+polygon = PackedVector2Array(9.921221, -55.5569, 21.115488, -58.975723, 30.735432, -51.461956, 42.090954, -38.850372, 47.4547, -26.552803, 59.28125, -22.92888, 70.74144, -12.314555, 75.525246, -8.058357, 84.56525, -8.585962, 96.23478, -1.9661546, 107.16737, -0.3918295, 109.95392, 3.7596965, 120.93884, 4.335392, 126.721275, 8.643926, 131.45274, 13.898753, 131.771, 26.933271, 128.40877, 33.76667, 126.30683, 35.65926, 120.05338, 40.33839, 112.01201, 40.918335, 107.175865, 37.660763, 100.713066, 46.33441, 94.66895, 47.019028, 95.35357, 53.06314, 91.20204, 55.84968, 63.13574, 56.38154, 56.250008, 54.017925, 56.511684, 49.02478, 60.767883, 44.240974, 38.693363, 45.086845, 19.35305, 51.082867, 7.949439, 58.49621, -4.2434587, 61.862694, -18.328943, 63.12725, -29.313868, 62.55155, -37.935184, 55.090122, -38.619793, 49.04601, -43.298927, 42.792553, -44.929836, 35.697475, -51.7109, 31.336605, -54.2881, 23.190561, -60.598137, 9.842026, -62.281384, 3.745577, -62.23329, -16.279348, -59.922016, -22.166454, -55.66582, -26.950258, -54.353172, -32.889698, -47.94271, -40.56472, -36.696106, -44.982174, -28.497726, -48.558002, -18.197414, -54.02642, -5.0582223, -56.341938, 2.9831498, -56.921883)
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("shoot_timer", "grenade_timer", "shoot_parcicles")]
+rotation = -0.05235988
+collision_mask = 31
+script = ExtResource("1_dovo2")
+shoot_timer = NodePath("ShootTimer")
+grenade_timer = NodePath("GrenadeTimer")
+shoot_parcicles = NodePath("GPUParticles2D")
+
+[node name="PlayerImage" type="Sprite2D" parent="."]
+position = Vector2(35, 3)
+rotation = 1.5707964
+texture = ExtResource("1_8afob")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_dovo2")
+
+[node name="ShootTimer" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="GrenadeTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="LaserPositionStation" type="Node2D" parent="."]
+rotation = 1.5707964
+
+[node name="Marker2D" type="Marker2D" parent="LaserPositionStation"]
+position = Vector2(23, -131)
+
+[node name="Marker2D2" type="Marker2D" parent="LaserPositionStation"]
+position = Vector2(14, -129)
+
+[node name="Marker2D3" type="Marker2D" parent="LaserPositionStation"]
+position = Vector2(31, -129)
+
+[node name="ShootStartMarker" type="Marker2D" parent="."]
+position = Vector2(-1.151413, 21.969849)
+rotation = 1.5707964
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(126.987206, 22.677076)
+emitting = false
+amount = 20
+texture = ExtResource("3_gmlin")
+lifetime = 0.15000000000000002
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_lvxji")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_gmlin")
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
+[connection signal="timeout" from="GrenadeTimer" to="." method="_on_grende_timer_timeout"]

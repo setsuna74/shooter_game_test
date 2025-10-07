@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://7k048776ywi8"]
+
+[ext_resource type="Script" uid="uid://woh70umbg2bo" path="res://scenes/levels/level.gd" id="1_b2cq8"]
+[ext_resource type="PackedScene" uid="uid://cr8efyhpd0i88" path="res://scenes/projectiles/laser.tscn" id="2_xb4v1"]
+[ext_resource type="PackedScene" uid="uid://bytfk3k0l4qmt" path="res://scenes/player/player.tscn" id="3_b2cq8"]
+[ext_resource type="PackedScene" uid="uid://bpjr0s01tgiob" path="res://scenes/projectiles/grenade.tscn" id="3_urvlt"]
+[ext_resource type="PackedScene" uid="uid://dn2kntw6se606" path="res://scenes/items/item.tscn" id="4_d4w6o"]
+[ext_resource type="PackedScene" uid="uid://ctevw84wb6ax1" path="res://scenes/UI/ui.tscn" id="5_urvlt"]
+
+[node name="Level" type="Node2D" node_paths=PackedStringArray("player")]
+script = ExtResource("1_b2cq8")
+laser_scene = ExtResource("2_xb4v1")
+grenade_scene = ExtResource("3_urvlt")
+player = NodePath("Player")
+item_scene = ExtResource("4_d4w6o")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+energy = 0.3
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Projectiles" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="." instance=ExtResource("3_b2cq8")]
+position = Vector2(-822, 664)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(0.4, 0.4)
+position_smoothing_enabled = true
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="UI" parent="." instance=ExtResource("5_urvlt")]
+
+[connection signal="grenade" from="Player" to="." method="_on_player_grenade"]
+[connection signal="laser" from="Player" to="." method="_on_player_laser"]

@@ -1,0 +1,132 @@
+[gd_scene load_steps=20 format=4 uid="uid://dodmoqtsgy0gv"]
+
+[ext_resource type="PackedScene" uid="uid://7k048776ywi8" path="res://scenes/levels/level.tscn" id="1_2s4ok"]
+[ext_resource type="Script" uid="uid://byap2sefvhya8" path="res://scenes/levels/outside.gd" id="2_ex6t8"]
+[ext_resource type="PackedScene" uid="uid://r86gyur27sym" path="res://scenes/objects/gate.tscn" id="2_x73sx"]
+[ext_resource type="Texture2D" uid="uid://cirjxo05yas1p" path="res://graphics/ground/stones.png" id="2_xqqjy"]
+[ext_resource type="Texture2D" uid="uid://c8etjj3bnjcp0" path="res://graphics/tilesets/outside_walls.png" id="3_ex6t8"]
+[ext_resource type="Texture2D" uid="uid://bgqfxogfsgswk" path="res://graphics/tilesets/soil.png" id="4_x30qc"]
+[ext_resource type="Texture2D" uid="uid://cr8sd78mkvycw" path="res://graphics/decals/dirt_patch.png" id="5_uaeil"]
+[ext_resource type="Texture2D" uid="uid://bwu363elg56s1" path="res://graphics/decals/moss/moss_1.png" id="6_bjulg"]
+[ext_resource type="Texture2D" uid="uid://cl0oghvy0fv56" path="res://graphics/decals/moss/moss_2.png" id="7_gd7nx"]
+[ext_resource type="Texture2D" uid="uid://bwyki2wwm2ril" path="res://graphics/decals/moss/moss_3.png" id="8_4lnny"]
+[ext_resource type="Texture2D" uid="uid://cq7oqhxds6nkr" path="res://graphics/decals/moss/moss_4.png" id="9_cnio0"]
+[ext_resource type="Texture2D" uid="uid://tohbji1o257r" path="res://graphics/decals/moss/moss_5.png" id="10_6u4a0"]
+[ext_resource type="PackedScene" uid="uid://djabwvf0xed78" path="res://scenes/houses/house.tscn" id="11_oe17f"]
+[ext_resource type="PackedScene" uid="uid://dgsj53kalur3n" path="res://scenes/objects/light_fan_animation.tscn" id="12_lbwx5"]
+[ext_resource type="PackedScene" uid="uid://b8jhnjgkdkgle" path="res://scenes/objects/steam_vent.tscn" id="13_ddemh"]
+[ext_resource type="PackedScene" uid="uid://bob7yqpjwe1a3" path="res://scenes/enemies/scout.tscn" id="16_x30qc"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vkmey"]
+resource_name = "walls"
+texture = ExtResource("3_ex6t8")
+texture_region_size = Vector2i(390, 390)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2ngmq"]
+texture = ExtResource("4_x30qc")
+texture_region_size = Vector2i(390, 390)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4jce7"]
+tile_size = Vector2i(390, 390)
+sources/0 = SubResource("TileSetAtlasSource_vkmey")
+sources/1 = SubResource("TileSetAtlasSource_2ngmq")
+
+[node name="Outside" instance=ExtResource("1_2s4ok")]
+script = ExtResource("2_ex6t8")
+
+[node name="Soil" type="Sprite2D" parent="Ground" index="0"]
+texture_repeat = 2
+position = Vector2(617, 288)
+texture = ExtResource("2_xqqjy")
+region_enabled = true
+region_rect = Rect2(0, 0, 16000, 12000)
+
+[node name="Soil_tile" type="TileMapLayer" parent="Ground" index="1"]
+tile_map_data = PackedByteArray("AAAGAAEAAQAAAAAAAAAHAAEAAQACAAAAAAAGAAIAAQAAAAIAAAAHAAIAAQACAAIAAAD7////AQACAAEAAAD7/wAAAQACAAIAAAD5//7/AQAAAAAAAAD5////AQAAAAEAAAD5/wAAAQAAAAIAAAD6//7/AQABAAAAAAD6////AQABAAEAAAD6/wAAAQABAAIAAAD7//7/AQACAAAAAAAHAPz/AQABAAEAAAAHAP3/AQABAAEAAAAHAP7/AQABAAEAAAAIAPz/AQABAAEAAAAIAP3/AQABAAEAAAAIAP7/AQABAAEAAAAJAPz/AQABAAEAAAAJAP3/AQABAAEAAAAJAP7/AQABAAEAAAAKAPz/AQABAAEAAAAKAP3/AQABAAEAAAAKAP7/AQABAAEAAAALAPz/AQABAAEAAAALAP3/AQABAAEAAAALAP7/AQABAAEAAAAMAPz/AQABAAEAAAAMAP3/AQABAAEAAAAMAP7/AQABAAEAAAAHAP//AQABAAIAAAAIAP//AQABAAIAAAAJAP//AQABAAIAAAAKAP//AQABAAIAAAALAP//AQABAAIAAAAMAP//AQABAAEAAAAGAP//AQAAAAIAAAAGAP7/AQAAAAEAAAAGAP3/AQAAAAEAAAAGAPz/AQAAAAEAAAAGAPv/AQAAAAAAAAAHAPv/AQABAAAAAAAIAPv/AQABAAAAAAAJAPv/AQABAAAAAAAKAPv/AQABAAAAAAALAPv/AQABAAAAAAAMAPv/AQABAAAAAAANAPv/AQABAAAAAAANAPz/AQABAAEAAAANAP3/AQABAAEAAAANAP7/AQABAAEAAAANAP//AQABAAEAAAANAAAAAQABAAEAAAANAAEAAQABAAEAAAANAAIAAQABAAEAAAAOAAIAAQABAAEAAAAPAAIAAQABAAEAAAAOAPz/AQABAAEAAAAOAP3/AQABAAEAAAAPAP3/AQABAAEAAAAPAP7/AQABAAEAAAAPAP//AQABAAEAAAAPAAAAAQABAAEAAAAPAAEAAQABAAEAAAAOAAEAAQABAAEAAAAOAP//AQABAAEAAAAOAP7/AQABAAEAAAAOAAAAAQABAAEAAAAPAPz/AQABAAEAAAAQAAIAAQACAAEAAAAQAAEAAQACAAEAAAAQAAAAAQACAAEAAAAQAP//AQACAAEAAAAQAP7/AQACAAEAAAAQAP3/AQACAAEAAAAQAPz/AQACAAEAAAAQAPv/AQACAAAAAAAOAPv/AQABAAAAAAAPAPv/AQABAAAAAAAMAAEAAQAAAAEAAAAMAAIAAQAAAAEAAAAMAAMAAQAAAAIAAAANAAMAAQABAAIAAAAOAAMAAQABAAIAAAAPAAMAAQABAAIAAAAQAAMAAQACAAIAAAAMAAAAAQAAAAEAAAA=")
+tile_set = SubResource("TileSet_4jce7")
+
+[node name="Wall_tile" type="TileMapLayer" parent="Ground" index="2"]
+tile_map_data = PackedByteArray("AAD8////AAACAAIAAAD7////AAABAAAAAAD6////AAABAAAAAAD5////AAABAAAAAAD4////AAABAAAAAAD8//7/AAAAAAIAAAD8//3/AAAAAAIAAAD8//z/AAAAAAEAAAAGAPz/AAAAAAEAAAAGAP3/AAAAAAIAAAAGAP7/AAAAAAIAAAAGAP//AAABAAIAAAAHAP//AAABAAAAAAAIAP//AAABAAAAAAAJAP//AAABAAAAAAAKAP//AAABAAAAAAD3////AAAAAAAAAAALAP//AAABAAAAAAAMAAAAAAAAAAIAAAAMAAEAAAAAAAIAAAAMAAIAAAAAAAIAAAAMAP//AAACAAEAAAAMAAMAAAAAAAMAAAA=")
+tile_set = SubResource("TileSet_4jce7")
+
+[node name="Decoration" type="Sprite2D" parent="Ground" index="3"]
+modulate = Color(1.7745594, 1.5395972, 0.95219123, 0.99607843)
+position = Vector2(515, 944)
+texture = ExtResource("5_uaeil")
+
+[node name="Moss1" type="Sprite2D" parent="Ground" index="4"]
+position = Vector2(3868, -55.000004)
+rotation = -0.48433045
+texture = ExtResource("6_bjulg")
+
+[node name="Moss2" type="Sprite2D" parent="Ground" index="5"]
+position = Vector2(2809, 800)
+texture = ExtResource("7_gd7nx")
+
+[node name="Moss6" type="Sprite2D" parent="Ground" index="6"]
+position = Vector2(4708, 831)
+texture = ExtResource("7_gd7nx")
+
+[node name="Moss3" type="Sprite2D" parent="Ground" index="7"]
+position = Vector2(2779, -52)
+texture = ExtResource("8_4lnny")
+
+[node name="Moss4" type="Sprite2D" parent="Ground" index="8"]
+position = Vector2(4619, -12)
+texture = ExtResource("9_cnio0")
+
+[node name="Moss7" type="Sprite2D" parent="Ground" index="9"]
+position = Vector2(2940, 519)
+rotation = 0.49013886
+texture = ExtResource("9_cnio0")
+
+[node name="Moss5" type="Sprite2D" parent="Ground" index="10"]
+position = Vector2(3177, -56)
+texture = ExtResource("10_6u4a0")
+
+[node name="Moss8" type="Sprite2D" parent="Ground" index="11"]
+position = Vector2(4733, 387.99997)
+rotation = 1.46879
+texture = ExtResource("10_6u4a0")
+
+[node name="House" parent="Ground" index="12" instance=ExtResource("11_oe17f")]
+position = Vector2(-1137.9999, 3453.9995)
+rotation = -2.33296
+
+[node name="LightFanAnimation" parent="Ground" index="13" instance=ExtResource("12_lbwx5")]
+position = Vector2(-1604, 1293)
+
+[node name="SteamVent" parent="Ground" index="14" instance=ExtResource("13_ddemh")]
+position = Vector2(-163, 510)
+
+[node name="Gate" parent="." index="2" instance=ExtResource("2_x73sx")]
+position = Vector2(472, -754)
+
+[node name="Player" parent="." index="5"]
+position = Vector2(541.99994, 254)
+
+[node name="Scout" parent="Enemies" index="0" instance=ExtResource("16_x30qc")]
+position = Vector2(1003, 279)
+
+[connection signal="player_entered" from="Ground/House" to="." method="_on_house_player_entered"]
+[connection signal="player_leaved" from="Ground/House" to="." method="_on_house_player_leaved"]
+[connection signal="player_enter_gate" from="Gate" to="." method="_on_gate_player_enter_gate"]

@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://ce2rvnx8cosr4"]
+
+[ext_resource type="Texture2D" uid="uid://blu5ccx6jyilw" path="res://graphics/objects/light.png" id="1_0rnfg"]
+[ext_resource type="Texture2D" uid="uid://kllr84ivw5oo" path="res://graphics/lights/textures/circle.png" id="2_1uh05"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1uh05"]
+radius = 18.0
+height = 200.0
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_1uh05"]
+polygon = PackedVector2Array(-82, -18, -94, -13, -99, -3, -98, 8, -91, 15, -76, 16, -76, -5, -72, -10, -67, -12, 67, -12, 73, -10, 75, -5, 76, 16, 88, 13, 97, 6, 98, 0, 95, -8, 88, -15, 75, -18)
+
+[node name="SimpleLight" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 11
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1uh05")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_0rnfg")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.5254902, 1, 1, 1)
+energy = 8.0
+shadow_enabled = true
+shadow_color = Color(0, 0, 0.23921569, 0)
+shadow_filter = 1
+shadow_filter_smooth = 1.0
+texture = ExtResource("2_1uh05")
+texture_scale = 2.0
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_1uh05")

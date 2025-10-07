@@ -1,0 +1,83 @@
+[gd_scene load_steps=8 format=3 uid="uid://ctevw84wb6ax1"]
+
+[ext_resource type="Script" uid="uid://dcrk6d4tpj021" path="res://scenes/UI/ui.gd" id="1_35jxk"]
+[ext_resource type="Theme" uid="uid://doj7yb1vve2fi" path="res://scenes/UI/main_theme.tres" id="1_41gti"]
+[ext_resource type="Texture2D" uid="uid://c011150mcekrg" path="res://graphics/ui/bullet.png" id="1_suays"]
+[ext_resource type="Texture2D" uid="uid://chxokoi5gj10u" path="res://graphics/ui/grenade.png" id="2_yb1mt"]
+[ext_resource type="Texture2D" uid="uid://b3fgm0qm1n1j1" path="res://graphics/ui/progress_bar/bg.png" id="4_m41qk"]
+[ext_resource type="Texture2D" uid="uid://cvr5e0l6nmndq" path="res://graphics/ui/progress_bar/over.png" id="5_35jxk"]
+[ext_resource type="Texture2D" uid="uid://vps4iyis8asy" path="res://graphics/ui/progress_bar/progress.png" id="6_tpnoy"]
+
+[node name="UI" type="CanvasLayer" node_paths=PackedStringArray("laser_label", "grenade_label", "laser_picture", "grenade_picture", "health_bar")]
+script = ExtResource("1_35jxk")
+laser_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer/Label")
+grenade_label = NodePath("MarginContainer/HBoxContainer/VBoxContainer2/Label")
+laser_picture = NodePath("MarginContainer/HBoxContainer/VBoxContainer/TextureRect")
+grenade_picture = NodePath("MarginContainer/HBoxContainer/VBoxContainer2/TextureRect")
+health_bar = NodePath("MarginContainer2/TextureProgressBar")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -70.0
+offset_right = 67.0
+grow_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("1_41gti")
+text = "20"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_suays")
+expand_mode = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme = ExtResource("1_41gti")
+text = "5"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+texture = ExtResource("2_yb1mt")
+expand_mode = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -40.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 30
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="MarginContainer2"]
+layout_mode = 2
+texture_under = ExtResource("4_m41qk")
+texture_over = ExtResource("5_35jxk")
+texture_progress = ExtResource("6_tpnoy")

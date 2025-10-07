@@ -1,0 +1,578 @@
+[gd_scene load_steps=27 format=4 uid="uid://ci71vvcuyfp8o"]
+
+[ext_resource type="PackedScene" uid="uid://7k048776ywi8" path="res://scenes/levels/level.tscn" id="1_8ht0b"]
+[ext_resource type="Texture2D" uid="uid://fpl01g2goll4" path="res://graphics/ground/dirt.png" id="2_n4crx"]
+[ext_resource type="Script" uid="uid://bpwgruyqqq4hg" path="res://scenes/levels/inside.gd" id="2_tkhku"]
+[ext_resource type="TileSet" uid="uid://dqs3im6iveuup" path="res://scenes/levels/house.tres" id="3_71x7e"]
+[ext_resource type="Texture2D" uid="uid://c0b2pkub8srlc" path="res://graphics/decals/brushes/brush049.png" id="3_yj2co"]
+[ext_resource type="Texture2D" uid="uid://kllr84ivw5oo" path="res://graphics/lights/textures/circle.png" id="4_0kuad"]
+[ext_resource type="PackedScene" uid="uid://dgsj53kalur3n" path="res://scenes/objects/light_fan_animation.tscn" id="4_71x7e"]
+[ext_resource type="Texture2D" uid="uid://jtrf5upmadjy" path="res://graphics/lights/overlays/infrastructure.png" id="4_086xj"]
+[ext_resource type="PackedScene" uid="uid://cifcefgjutd0j" path="res://scenes/objects/bed.tscn" id="5_o1nno"]
+[ext_resource type="Texture2D" uid="uid://bgn27ekpw0em2" path="res://graphics/lights/overlays/lattice.png" id="6_x0st6"]
+[ext_resource type="Texture2D" uid="uid://w4hlbxobfk0t" path="res://graphics/lights/overlays/hole.png" id="7_0kuad"]
+[ext_resource type="PackedScene" uid="uid://b1qpl1nyecrji" path="res://scenes/container/toilet.tscn" id="7_efnym"]
+[ext_resource type="PackedScene" uid="uid://b6mvmbg7p6ql8" path="res://scenes/objects/wall_light.tscn" id="8_tkhku"]
+[ext_resource type="PackedScene" uid="uid://36b5mcg56ffl" path="res://scenes/container/crate.tscn" id="8_yj2co"]
+[ext_resource type="PackedScene" uid="uid://ce2rvnx8cosr4" path="res://scenes/objects/simple_light.tscn" id="9_7r4nv"]
+[ext_resource type="PackedScene" uid="uid://b8jhnjgkdkgle" path="res://scenes/objects/steam_vent.tscn" id="9_efnym"]
+[ext_resource type="PackedScene" uid="uid://dn2kntw6se606" path="res://scenes/items/item.tscn" id="12_7r4nv"]
+[ext_resource type="Texture2D" uid="uid://ms8v2hlb311f" path="res://graphics/objects/infestation/large.png" id="18_fp1p1"]
+[ext_resource type="Texture2D" uid="uid://b1woo6nk0ovwl" path="res://graphics/objects/infestation/line.png" id="19_6xd85"]
+[ext_resource type="Texture2D" uid="uid://c24hbsgmmkm8m" path="res://graphics/objects/infestation/medium.png" id="20_ynqn5"]
+[ext_resource type="Texture2D" uid="uid://cw0jc73ikjf57" path="res://graphics/objects/infestation/small.png" id="21_7me46"]
+[ext_resource type="Texture2D" uid="uid://bed34sb7be54k" path="res://graphics/objects/infestation/small_2.png" id="22_6x5su"]
+[ext_resource type="Texture2D" uid="uid://ba8jdnslp64qh" path="res://graphics/objects/infestation/small_3.png" id="23_x8a3u"]
+[ext_resource type="Texture2D" uid="uid://c1vifwhs2rhla" path="res://graphics/objects/infestation/small_4.png" id="24_on0fk"]
+[ext_resource type="Texture2D" uid="uid://jxfhpxkw6npe" path="res://graphics/objects/infestation/spikes.png" id="25_8nb5w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7r4nv"]
+size = Vector2(340, 738)
+
+[node name="Inside" instance=ExtResource("1_8ht0b")]
+script = ExtResource("2_tkhku")
+
+[node name="Decals" type="Node2D" parent="." index="1"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Decals" index="0"]
+modulate = Color(0.09803922, 0.4392157, 0.17254902, 0.18431373)
+position = Vector2(7905, 63)
+texture = ExtResource("3_yj2co")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Decals" index="1"]
+modulate = Color(0.09803922, 0.4392157, 0.17254902, 0.18431373)
+position = Vector2(6954, 552)
+rotation = -2.0943952
+texture = ExtResource("3_yj2co")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Decals" index="2"]
+modulate = Color(0.09803922, 0.4392157, 0.17254902, 0.18431373)
+position = Vector2(5122, -180.99976)
+rotation = -2.0943952
+texture = ExtResource("3_yj2co")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Decals" index="3"]
+modulate = Color(0.09803922, 0.4392157, 0.17254902, 0.18431373)
+position = Vector2(3014, 656.99976)
+rotation = -1.0471976
+texture = ExtResource("3_yj2co")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Decals" index="4"]
+modulate = Color(0.09803922, 0.4392157, 0.17254902, 0.18431373)
+position = Vector2(596, 1154)
+rotation = -1.0471976
+texture = ExtResource("3_yj2co")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Decals" index="5"]
+modulate = Color(0.09803922, 0.4392157, 0.17254902, 0.18431373)
+position = Vector2(943.9469, 39.192368)
+rotation = -1.5707964
+scale = Vector2(1.1429467, 1.4171654)
+texture = ExtResource("3_yj2co")
+
+[node name="Infestation" type="Node2D" parent="." index="2"]
+
+[node name="Ground" parent="." index="3"]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" index="0"]
+z_index = -2
+texture_repeat = 2
+position = Vector2(647, 3709)
+texture = ExtResource("2_n4crx")
+region_enabled = true
+region_rect = Rect2(-707.471, -509.544, 20000, 12000)
+metadata/_edit_lock_ = true
+
+[node name="Floor" type="TileMapLayer" parent="Ground" index="1"]
+z_index = -1
+tile_map_data = PackedByteArray("AAD5//z/AAABAAAAAAD6//z/AAABAAAAAAD7//z/AAABAAAAAAD8//z/AAABAAAAAAD9//z/AAABAAAAAAD+//z/AAABAAAAAAD///z/AAABAAAAAAAAAPz/AAABAAAAAAABAPz/AAABAAAAAAACAPz/AAABAAAAAAADAPz/AAABAAAAAAAEAPz/AAABAAAAAAAFAPz/AAABAAAAAAAGAPz/AAABAAAAAAAHAPz/AAABAAAAAAAHAP3/AAABAAEAAAAHAP7/AAABAAEAAAAHAP//AAABAAEAAAAGAP//AAABAAEAAAAFAP//AAABAAEAAAAEAP//AAABAAEAAAADAP//AAABAAEAAAACAP7/AAABAAEAAAABAP7/AAABAAEAAAAAAP7/AAABAAEAAAD///7/AAABAAEAAAD+//7/AAABAAEAAAD9//7/AAABAAEAAAD8//7/AAABAAEAAAD7//7/AAABAAEAAAD7//3/AAABAAEAAAD6//3/AAABAAEAAAD5//3/AAABAAEAAAD4//3/AAABAAEAAAD4//7/AAABAAEAAAD4////AAABAAEAAAD4/wAAAAABAAEAAAD4/wEAAAABAAEAAAD4/wIAAAABAAEAAAD4/wMAAAABAAEAAAD4/wQAAAABAAEAAAD5/wQAAAABAAEAAAD5/wUAAAABAAEAAAD5/wYAAAABAAIAAAD//wcAAAABAAEAAAD//wgAAAABAAEAAAD//wkAAAABAAEAAAD//woAAAABAAEAAAD//wsAAAABAAEAAAD//wwAAAABAAEAAAD//w0AAAABAAEAAAD//w4AAAABAAEAAAAAAA4AAAABAAEAAAABAA4AAAABAAEAAAACAA4AAAABAAEAAAACAA0AAAABAAEAAAACAAwAAAABAAEAAAACAAsAAAABAAEAAAACAAoAAAABAAEAAAACAAkAAAABAAEAAAACAAgAAAABAAEAAAACAAcAAAABAAEAAAACAAYAAAABAAEAAAD+/wcAAAABAAEAAAD+/wgAAAABAAEAAAD+/wkAAAABAAEAAAD+/woAAAABAAEAAAD+/wsAAAABAAEAAAD+/wwAAAABAAEAAAD+/w0AAAABAAEAAAD+/w4AAAABAAEAAAD+/w8AAAABAAEAAAD9/w8AAAAAAAEAAAD9/wYAAAABAAQAAAD9/wcAAAAAAAEAAAD9/wgAAAAAAAEAAAD9/wkAAAAAAAEAAAD9/woAAAAAAAEAAAD9/wsAAAAAAAEAAAD9/wwAAAAAAAEAAAD9/w0AAAAAAAEAAAD9/w4AAAAAAAEAAAD9/xAAAAAAAAEAAAD+/xAAAAABAAEAAAD+/xEAAAABAAEAAAD//xEAAAABAAEAAAD//xIAAAABAAEAAAAAABIAAAABAAEAAAABABIAAAABAAEAAAABABEAAAABAAEAAAABABAAAAABAAEAAAABAA8AAAABAAEAAAABAA0AAAABAAEAAAABAAwAAAABAAEAAAADAAkAAAABAAEAAAADAAgAAAABAAEAAAAEAAgAAAABAAEAAAAEAAkAAAABAAEAAAAEAAoAAAABAAEAAAAEAAsAAAABAAEAAAAEAAwAAAABAAEAAAAEAA0AAAABAAEAAAAEAA4AAAABAAEAAAAEAA8AAAABAAEAAAADAA8AAAABAAEAAAADABAAAAABAAEAAAADAA4AAAABAAEAAAADAA0AAAABAAEAAAADAAwAAAABAAEAAAADAAsAAAABAAEAAAADAAoAAAABAAEAAAAIAPz/AAABAAAAAAAJAPz/AAABAAAAAAAKAPz/AAABAAAAAAALAPz/AAABAAAAAAAMAPz/AAABAAAAAAANAPz/AAABAAAAAAAOAPz/AAABAAAAAAAPAPz/AAABAAAAAAAQAPz/AAABAAAAAAARAPz/AAABAAAAAAASAPz/AAABAAAAAAATAPz/AAABAAAAAAAUAPz/AAABAAAAAAAVAPz/AAABAAAAAAAWAPz/AAABAAAAAAAXAPz/AAACAAAAAAAXAP3/AAACAAEAAAAXAP7/AAACAAEAAAAXAP//AAABAAMAAAAWAAAAAAABAAEAAAAWAAEAAAABAAEAAAAVAAIAAAABAAEAAAAUAAIAAAABAAEAAAAUAAMAAAABAAEAAAATAAMAAAABAAEAAAATAAQAAAABAAEAAAASAAQAAAABAAEAAAASAAUAAAABAAEAAAARAAUAAAABAAEAAAARAAYAAAABAAIAAAAQAAYAAAABAAIAAAAPAAYAAAABAAIAAAAPAAUAAAABAAEAAAAOAAUAAAABAAEAAAANAAQAAAABAAEAAAAMAAQAAAABAAEAAAALAAQAAAABAAEAAAAKAAMAAAABAAEAAAAJAAMAAAABAAEAAAAIAAIAAAABAAEAAAAHAAIAAAABAAEAAAAGAAIAAAABAAEAAAAFAAEAAAABAAEAAAAEAAEAAAABAAEAAAADAAEAAAABAAEAAAACAAEAAAABAAEAAAACAAAAAAABAAEAAAAEAP7/AAABAAEAAAAFAP7/AAABAAEAAAAGAP7/AAABAAEAAAAIAP7/AAABAAEAAAAJAP3/AAABAAEAAAAKAP3/AAABAAEAAAALAP3/AAABAAEAAAAMAP3/AAABAAEAAAANAP3/AAABAAEAAAAOAP3/AAABAAEAAAAPAP3/AAABAAEAAAAQAP3/AAABAAEAAAARAP3/AAABAAEAAAASAP3/AAABAAEAAAATAP3/AAABAAEAAAAUAP3/AAABAAEAAAAUAP7/AAABAAEAAAAUAP//AAABAAEAAAAUAAAAAAABAAEAAAATAAEAAAABAAEAAAASAAIAAAABAAEAAAARAAMAAAABAAEAAAAQAAQAAAABAAEAAAAPAAQAAAABAAEAAAAOAAQAAAABAAEAAAAKAAQAAAABAAEAAAAJAAQAAAABAAEAAAAIAAQAAAABAAEAAAAHAAQAAAABAAEAAAAGAAQAAAABAAEAAAAFAAQAAAABAAEAAAAEAAQAAAABAAEAAAADAAQAAAABAAEAAAADAAUAAAABAAEAAAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAGAAUAAAABAAEAAAAHAAUAAAABAAEAAAAIAAUAAAABAAEAAAAJAAUAAAABAAEAAAAKAAUAAAABAAEAAAAKAAYAAAABAAIAAAALAAYAAAABAAIAAAAMAAYAAAABAAIAAAANAAYAAAABAAIAAAAOAAYAAAABAAIAAAD4//z/AAABAAAAAAD3//z/AAABAAAAAAD2//z/AAABAAAAAAD1//z/AAABAAAAAAD0//z/AAABAAAAAADz//z/AAABAAAAAADy//z/AAABAAAAAADx//z/AAABAAAAAADw//z/AAABAAAAAADw//3/AAABAAEAAADv//3/AAABAAEAAADv//7/AAABAAEAAADu//7/AAABAAEAAADu////AAABAAEAAADu/wAAAAABAAEAAADt/wAAAAABAAEAAADt/wEAAAABAAEAAADt/wIAAAABAAEAAADt/wMAAAABAAEAAADt/wQAAAABAAEAAADu/wQAAAABAAEAAADu/wUAAAABAAEAAADu/wYAAAABAAIAAADv/wYAAAABAAIAAADw/wYAAAABAAIAAADx/wYAAAABAAIAAADy/wYAAAABAAIAAADz/wYAAAABAAIAAAD0/wYAAAABAAIAAAD1/wYAAAABAAIAAAD2/wYAAAABAAIAAAD3/wYAAAABAAIAAAD4/wYAAAABAAIAAAD4/wUAAAABAAEAAAD6/wUAAAABAAEAAAD7/wUAAAABAAEAAAD8/wUAAAABAAEAAAD9/wUAAAABAAEAAAD+/wYAAAABAAEAAAD//wYAAAABAAEAAAAAAAYAAAABAAEAAAABAAYAAAABAAEAAAD9/xEAAAAAAAEAAAD9/xIAAAAAAAEAAAD+/xIAAAABAAEAAAD+/xMAAAABAAEAAAD+/xQAAAABAAEAAAD+/xUAAAABAAEAAAD+/xYAAAABAAEAAAD//xYAAAABAAEAAAD//xcAAAABAAIAAAAAABcAAAABAAIAAAABABcAAAABAAIAAAACABcAAAABAAIAAAADABcAAAABAAIAAAAEABcAAAABAAIAAAAEABYAAAABAAEAAAAFABYAAAABAAEAAAAGABYAAAACAAEAAAAGABUAAAACAAEAAAAGABQAAAACAAEAAAAGABMAAAACAAEAAAAGABIAAAACAAEAAAAGABEAAAACAAEAAAAGABAAAAACAAEAAAAGAA8AAAACAAEAAAAGAA4AAAACAAEAAAAGAA0AAAACAAEAAAAGAAwAAAACAAEAAAAGAAsAAAACAAEAAAAGAAoAAAACAAEAAAAHAAYAAAABAAIAAAAGAAYAAAAAAAQAAAD9/xMAAAAAAAEAAAD9/xQAAAAAAAEAAAD9/xUAAAAAAAEAAAD9/xYAAAAAAAEAAAD9/xcAAAAAAAIAAAD+/xcAAAABAAIAAAABABYAAAABAAEAAAACABYAAAABAAEAAAADABYAAAABAAEAAAAFABcAAAABAAIAAAAGABcAAAACAAIAAAAAABYAAAABAAEAAAAAABUAAAABAAEAAAD//xUAAAABAAEAAAD//xQAAAABAAEAAAABABUAAAABAAEAAAACABUAAAABAAEAAAADABUAAAABAAEAAAAEABUAAAABAAEAAAAFABUAAAABAAEAAAADABQAAAABAAEAAAACABQAAAABAAEAAAABABQAAAABAAEAAAAAABQAAAABAAEAAAD//xMAAAABAAEAAAAAABMAAAABAAEAAAABABMAAAABAAEAAAACABMAAAABAAEAAAADABMAAAABAAEAAAAEABQAAAABAAEAAAAFABQAAAABAAEAAAAFABMAAAABAAEAAAAFABIAAAABAAEAAAAEABIAAAABAAEAAAADABIAAAABAAEAAAACABIAAAABAAEAAAAEABMAAAABAAEAAAAAABEAAAABAAEAAAD//xAAAAABAAEAAAD//w8AAAABAAEAAAAAAA8AAAABAAEAAAAAABAAAAABAAEAAAACABAAAAABAAEAAAACAA8AAAABAAEAAAACABEAAAABAAEAAAADABEAAAABAAEAAAAEABEAAAABAAEAAAAEABAAAAABAAEAAAAFABAAAAABAAEAAAAFAA8AAAABAAEAAAAFAA4AAAABAAEAAAAAAAgAAAABAAEAAAAAAAkAAAABAAEAAAAAAAoAAAABAAEAAAAAAAsAAAABAAEAAAAAAAwAAAABAAEAAAAAAA0AAAABAAEAAAAAAAcAAAABAAEAAAABAAcAAAABAAEAAAABAAsAAAABAAEAAAABAAoAAAABAAEAAAABAAkAAAABAAEAAAABAAgAAAABAAEAAAAFABEAAAABAAEAAAAFAA0AAAABAAEAAAAFAAwAAAABAAEAAAAFAAsAAAABAAEAAAAFAAoAAAABAAEAAAAFAAkAAAABAAEAAAAGAAkAAAACAAEAAAAGAAgAAAACAAEAAAAFAAgAAAABAAEAAAAFAAcAAAABAAEAAAAEAAcAAAABAAEAAAADAAcAAAABAAEAAAADAAYAAAABAAEAAAAEAAYAAAABAAEAAAAFAAYAAAABAAEAAAAGAAcAAAACAAEAAAAIAAYAAAABAAIAAAAJAAYAAAABAAIAAAAMAAUAAAABAAEAAAALAAUAAAABAAEAAAANAAUAAAABAAEAAAAQAAUAAAABAAEAAAARAAQAAAABAAEAAAASAAMAAAABAAEAAAATAAIAAAABAAEAAAAUAAEAAAABAAEAAAAVAAEAAAABAAEAAAAVAAAAAAABAAEAAAAWAP//AAABAAEAAAAWAP7/AAABAAEAAAAXAAAAAAABAAMAAAAXAAEAAAACAAEAAAAXAAIAAAACAAEAAAAWAAIAAAABAAEAAAAUAAQAAAABAAEAAAAUAAUAAAABAAEAAAATAAUAAAABAAEAAAASAAYAAAABAAIAAAATAAYAAAABAAIAAAAUAAYAAAABAAIAAAAQAAMAAAABAAEAAAAPAAMAAAABAAEAAAAOAAMAAAABAAEAAAANAAMAAAABAAEAAAAMAAMAAAABAAEAAAALAAIAAAABAAEAAAAKAAIAAAABAAEAAAAJAAIAAAABAAEAAAAFAAIAAAABAAEAAAAMAAIAAAABAAEAAAANAAIAAAABAAEAAAAOAAIAAAABAAEAAAAPAAIAAAABAAEAAAAQAAIAAAABAAEAAAARAAIAAAABAAEAAAAEAAIAAAABAAEAAAADAAIAAAABAAEAAAACAAIAAAABAAEAAAABAAMAAAABAAEAAAAAAAMAAAABAAEAAAD//wMAAAABAAEAAAD+/wMAAAABAAEAAAD9/wMAAAABAAEAAAD8/wQAAAABAAEAAAD7/wQAAAABAAEAAAD6/wQAAAABAAEAAAD3/wQAAAABAAEAAAD2/wMAAAABAAEAAAD1/wMAAAABAAEAAAD0/wMAAAABAAEAAADz/wMAAAABAAEAAADy/wMAAAABAAEAAADy/wIAAAABAAEAAADx/wIAAAABAAEAAADx/wEAAAABAAEAAADx/wAAAAABAAEAAADw////AAABAAEAAADv////AAABAAEAAADv/wAAAAABAAEAAADs/wIAAAAAAAEAAADs/wMAAAAAAAEAAADt/wUAAAABAAEAAADs/wUAAAAAAAEAAADs/wQAAAAAAAEAAADs/wYAAAAAAAIAAADt/wYAAAABAAIAAADs/wEAAAAAAAEAAADs/wAAAAAAAAEAAADs////AAAAAAEAAADs//7/AAAAAAEAAADs//3/AAAAAAEAAADs//z/AAAAAAAAAADt//z/AAABAAAAAADu//z/AAABAAAAAADv//z/AAABAAAAAADu//3/AAABAAEAAADt//3/AAABAAEAAADt//7/AAABAAEAAADt////AAABAAEAAADv/wEAAAABAAEAAADv/wIAAAABAAEAAADu/wMAAAABAAEAAADu/wIAAAABAAEAAADu/wEAAAABAAEAAADv/wUAAAABAAEAAADw/wUAAAABAAEAAAD3/wUAAAABAAEAAAD2/wUAAAABAAEAAAD1/wUAAAABAAEAAAD0/wUAAAABAAEAAADz/wUAAAABAAEAAADy/wUAAAABAAEAAADx/wUAAAABAAEAAAD1/wQAAAABAAEAAAD2/wQAAAABAAEAAAD0/wQAAAABAAEAAADz/wQAAAABAAEAAADy/wQAAAABAAEAAADx/wQAAAABAAEAAADw/wQAAAABAAEAAADv/wQAAAABAAEAAADw/wIAAAABAAEAAADz/wIAAAABAAEAAAD0/wIAAAABAAEAAAD1/wIAAAABAAEAAAD2/wIAAAABAAEAAADw/wEAAAABAAEAAADy/wAAAAABAAEAAADz/wAAAAABAAEAAAD0/wAAAAABAAEAAAD1/wAAAAABAAEAAAD2/wAAAAABAAEAAAD3/wAAAAABAAEAAAD3/wEAAAABAAEAAAD2/wEAAAABAAEAAAD1/wEAAAABAAEAAAD0/wEAAAABAAEAAADz/wEAAAABAAEAAADy/wEAAAABAAEAAADw/wAAAAABAAEAAADx////AAABAAEAAADy////AAABAAEAAADz////AAABAAEAAAD0////AAABAAEAAAD1////AAABAAEAAAD2////AAABAAEAAAD3////AAABAAEAAAD5////AAABAAEAAAD6////AAABAAEAAAD7////AAABAAEAAAD7/wAAAAABAAEAAAD6/wAAAAABAAEAAAD5/wAAAAABAAEAAAD8////AAABAAEAAAD9////AAABAAEAAAD+////AAABAAEAAAD/////AAABAAEAAAAAAP//AAABAAEAAAAAAAAAAAABAAEAAAD//wAAAAABAAEAAAD+/wEAAAABAAEAAAD9/wEAAAABAAEAAAD8/wEAAAABAAEAAAD7/wEAAAABAAEAAAD6/wEAAAABAAEAAAD5/wEAAAABAAEAAAD8/wIAAAABAAEAAAD8/wMAAAABAAEAAAD7/wMAAAABAAEAAAD6/wYAAAABAAIAAAD7/wYAAAABAAIAAAD8/wYAAAABAAIAAAD+/wUAAAABAAEAAAD+/wQAAAABAAEAAAD//wQAAAABAAEAAAACAAMAAAABAAEAAAD9/wQAAAABAAEAAAAAAAQAAAABAAEAAAABAAQAAAABAAEAAAACAAQAAAABAAEAAAACAAUAAAABAAEAAAABAAUAAAABAAEAAAAAAAUAAAABAAEAAAD//wUAAAABAAEAAAD6/wMAAAABAAEAAAD5/wMAAAABAAEAAAD3/wMAAAABAAEAAADx/wMAAAABAAEAAADw/wMAAAABAAEAAADv/wMAAAABAAEAAADx//7/AAABAAEAAADw//7/AAABAAEAAADy//7/AAABAAEAAADz//7/AAABAAEAAAD0//7/AAABAAEAAAD1//7/AAABAAEAAAD2//7/AAABAAEAAAD3//7/AAABAAEAAAD5//7/AAABAAEAAAD6//7/AAABAAEAAAADAP7/AAABAAEAAAAJAP7/AAABAAEAAAAKAP7/AAABAAEAAAALAP7/AAABAAEAAAAMAP7/AAABAAEAAAANAP7/AAABAAEAAAAOAP7/AAABAAEAAAAPAP7/AAABAAEAAAAQAP7/AAABAAEAAAAQAP//AAABAAEAAAARAP//AAABAAEAAAASAP//AAABAAEAAAATAP//AAABAAEAAAATAP7/AAABAAEAAAARAP7/AAABAAEAAAANAP//AAABAAEAAAAMAP//AAABAAEAAAALAP//AAABAAEAAAAKAP//AAABAAEAAAAJAP//AAABAAEAAAAIAP//AAABAAEAAAABAAAAAAABAAEAAAABAAEAAAABAAEAAAAGAAEAAAABAAEAAAAHAAEAAAABAAEAAAAIAAEAAAABAAEAAAAJAAAAAAABAAEAAAAKAAAAAAABAAEAAAALAAAAAAABAAEAAAAMAAAAAAABAAEAAAANAAAAAAABAAEAAAAOAAAAAAABAAEAAAAPAAAAAAABAAEAAAAPAP//AAABAAEAAAAOAP//AAABAAEAAAACAP//AAABAAEAAAABAP//AAABAAEAAAD8/wAAAAABAAEAAAD9/wAAAAABAAEAAAD+/wAAAAABAAEAAAADAAAAAAABAAEAAAAEAAAAAAABAAEAAAAFAAAAAAABAAEAAAAGAAAAAAABAAEAAAAHAAAAAAABAAEAAAD5/wIAAAABAAEAAAD3/wIAAAABAAEAAAD6/wIAAAABAAEAAAD7/wIAAAABAAEAAAD9/wIAAAABAAEAAAD+/wIAAAABAAEAAAD//wIAAAABAAEAAAAAAAIAAAABAAEAAAABAAIAAAABAAEAAAAAAAEAAAABAAEAAAD//wEAAAABAAEAAAADAAMAAAABAAEAAAAEAAMAAAABAAEAAAAFAAMAAAABAAEAAAAGAAMAAAABAAEAAAAHAAMAAAABAAEAAAAIAAMAAAABAAEAAAALAAMAAAABAAEAAAAIAAAAAAABAAEAAAAJAAEAAAABAAEAAAAKAAEAAAABAAEAAAALAAEAAAABAAEAAAAMAAEAAAABAAEAAAANAAEAAAABAAEAAAAOAAEAAAABAAEAAAAPAAEAAAABAAEAAAAQAAEAAAABAAEAAAARAAEAAAABAAEAAAASAAEAAAABAAEAAAAQAAAAAAABAAEAAAARAAAAAAABAAEAAAASAAAAAAABAAEAAAATAAAAAAABAAEAAAASAP7/AAABAAEAAAAVAP7/AAABAAEAAAAVAP//AAABAAEAAAAVAP3/AAABAAEAAAAWAP3/AAABAAEAAADx//3/AAABAAEAAADy//3/AAABAAEAAADz//3/AAABAAEAAAAEAP3/AAABAAEAAAAFAP3/AAABAAEAAAAGAP3/AAABAAEAAAAIAP3/AAABAAEAAAADAP3/AAABAAEAAAACAP3/AAABAAEAAAABAP3/AAABAAEAAAAAAP3/AAABAAEAAAD///3/AAABAAEAAAD+//3/AAABAAEAAAD9//3/AAABAAEAAAD8//3/AAABAAEAAAD3//3/AAABAAEAAAD2//3/AAABAAEAAAD1//3/AAABAAEAAAD0//3/AAABAAEAAAAWAAMAAAABAAEAAAAVAAMAAAABAAEAAAAVAAQAAAABAAEAAAAWAAQAAAABAAEAAAAVAAUAAAABAAEAAAAVAAYAAAABAAIAAAAWAAYAAAABAAIAAAAWAAUAAAABAAEAAAAXAAMAAAACAAEAAAAXAAQAAAACAAEAAAAXAAUAAAACAAEAAAAXAAYAAAACAAIAAAA=")
+tile_set = ExtResource("3_71x7e")
+metadata/_edit_lock_ = true
+
+[node name="InnerWall" type="TileMapLayer" parent="Ground" index="2"]
+z_index = -1
+tile_map_data = PackedByteArray("AAAXAAIAAAAGAAcAAAAWAAIAAAAAAAYAAAAVAAIAAAAAAAYAAAAUAAIAAAAAAAYAAAATAAIAAAAAAAYAAAASAAIAAAAEAAcAAAAHAAIAAAAAAAcAAAAIAAIAAAAAAAYAAAAKAAIAAAAGAAcAAAALAAIAAAAEAAcAAAAMAAIAAAAAAAYAAAANAAIAAAAAAAYAAAAOAAIAAAAAAAYAAAAPAAIAAAACAAcAAAAQAAIAAAAAAAYAAAARAAIAAAAGAAcAAAAHAAMAAAABAAYAAAAHAAQAAAABAAYAAAAHAAUAAAABAAYAAAAHAAYAAAAFAAgAAAAPAAMAAAABAAYAAAAPAAQAAAABAAYAAAAPAAUAAAABAAYAAAAPAAYAAAAFAAgAAAAJAAIAAAAAAAYAAAAXAP7/AAAGAAcAAAAWAP7/AAAAAAYAAAAVAP7/AAAAAAYAAAAUAP7/AAAAAAYAAAATAP7/AAAAAAYAAAASAP7/AAAAAAYAAAARAP7/AAAAAAYAAAAQAP7/AAAAAAYAAAAOAP7/AAAAAAYAAAANAP7/AAAAAAYAAAAMAP7/AAAAAAYAAAALAP7/AAAAAAYAAAAKAP7/AAAAAAYAAAAJAP7/AAAAAAYAAAAIAP7/AAAAAAYAAAAHAP7/AAAAAAYAAAAGAP7/AAAAAAYAAAAFAP7/AAAAAAYAAAAEAP7/AAAAAAYAAAADAP7/AAAAAAYAAAACAP7/AAAAAAYAAAABAP7/AAAAAAYAAAAAAP7/AAAAAAYAAAD///7/AAAAAAYAAAD+//7/AAAAAAcAAAD+////AAABAAgAAAD9////AAAAAAYAAAD8////AAAAAAYAAAD7////AAAAAAYAAAD6////AAAAAAYAAAD5////AAAAAAYAAAD4////AAAAAAgAAAD4//3/AAABAAYAAAD4//7/AAABAAYAAAD4//z/AAAFAAYAAADz//3/AAABAAYAAADz//7/AAABAAYAAADz////AAABAAYAAADz/wAAAAABAAYAAADz/wEAAAABAAYAAADz/wIAAAAFAAgAAADz/wMAAAAFAAYAAADz/wQAAAABAAYAAADz/wUAAAABAAYAAADz/wYAAAAFAAgAAADz//z/AAAFAAYAAAD4/wYAAAAFAAgAAAD4/wUAAAABAAYAAAD4/wQAAAABAAYAAAD4/wMAAAABAAYAAAD4/wIAAAAAAAcAAAD5/wIAAAAAAAYAAAD6/wIAAAAAAAYAAAD7/wIAAAAAAAYAAAD8/wIAAAAAAAYAAAD9/wIAAAAAAAYAAAD+/wIAAAAAAAYAAAD//wIAAAAAAAYAAAAAAAIAAAABAAcAAAAAAAMAAAABAAYAAAAAAAQAAAABAAYAAAAAAAUAAAABAAYAAAAAAAYAAAAFAAgAAAAAAAcAAAAFAAYAAAAAAAgAAAABAAYAAAAAAAkAAAABAAYAAAAAAAoAAAABAAYAAAAAAAsAAAABAAYAAAAAAAwAAAABAAgAAAD//wwAAAAAAAYAAAD+/wwAAAAAAAYAAAD9/wwAAAAEAAcAAAD+/xIAAAAAAAYAAAD//xIAAAAAAAYAAAAAABIAAAAAAAYAAAABABIAAAAAAAYAAAACABIAAAAGAAcAAAADABIAAAAEAAcAAAAEABIAAAAAAAYAAAAFABIAAAAAAAYAAAD9/xIAAAAEAAcAAAAGABIAAAAGAAcAAAA=")
+tile_set = ExtResource("3_71x7e")
+metadata/_edit_lock_ = true
+
+[node name="OutsideWall" type="TileMapLayer" parent="Ground" index="3"]
+z_index = -1
+tile_map_data = PackedByteArray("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")
+tile_set = ExtResource("3_71x7e")
+metadata/_edit_lock_ = true
+
+[node name="Bed" parent="Ground" index="4" instance=ExtResource("5_o1nno")]
+position = Vector2(8585, 1719)
+
+[node name="Bed2" parent="Ground" index="5" instance=ExtResource("5_o1nno")]
+position = Vector2(3539, 1696)
+rotation = 3.1415927
+
+[node name="Bed3" parent="Ground" index="6" instance=ExtResource("5_o1nno")]
+position = Vector2(-458, 1609)
+
+[node name="Bed4" parent="Ground" index="7" instance=ExtResource("5_o1nno")]
+position = Vector2(-5383, -667)
+
+[node name="Bed5" parent="Ground" index="8" instance=ExtResource("5_o1nno")]
+position = Vector2(-373, 4487)
+rotation = 1.5707964
+
+[node name="Item" parent="Ground" index="9" instance=ExtResource("12_7r4nv")]
+
+[node name="Toilet" parent="Ground" index="10" instance=ExtResource("7_efnym")]
+position = Vector2(7601, 1120)
+
+[node name="Toilet2" parent="Ground" index="11" instance=ExtResource("7_efnym")]
+position = Vector2(5281, 1174)
+
+[node name="Toilet3" parent="Ground" index="12" instance=ExtResource("7_efnym")]
+position = Vector2(8764, -1160)
+
+[node name="Toilet4" parent="Ground" index="13" instance=ExtResource("7_efnym")]
+position = Vector2(7395, -1173)
+
+[node name="Toilet5" parent="Ground" index="14" instance=ExtResource("7_efnym")]
+position = Vector2(7025, -1173)
+
+[node name="Toilet6" parent="Ground" index="15" instance=ExtResource("7_efnym")]
+position = Vector2(6606, -1167)
+
+[node name="Toilet7" parent="Ground" index="16" instance=ExtResource("7_efnym")]
+position = Vector2(6236, -1167)
+
+[node name="Toilet8" parent="Ground" index="17" instance=ExtResource("7_efnym")]
+position = Vector2(5707, -1176)
+
+[node name="Toilet9" parent="Ground" index="18" instance=ExtResource("7_efnym")]
+position = Vector2(5337, -1176)
+
+[node name="Toilet10" parent="Ground" index="19" instance=ExtResource("7_efnym")]
+position = Vector2(3759, -1136)
+
+[node name="Toilet11" parent="Ground" index="20" instance=ExtResource("7_efnym")]
+position = Vector2(3389, -1136)
+
+[node name="Toilet12" parent="Ground" index="21" instance=ExtResource("7_efnym")]
+position = Vector2(2744, -1145)
+
+[node name="Toilet13" parent="Ground" index="22" instance=ExtResource("7_efnym")]
+position = Vector2(2374, -1145)
+
+[node name="Toilet14" parent="Ground" index="23" instance=ExtResource("7_efnym")]
+position = Vector2(2341, 5494)
+rotation = 1.5707964
+
+[node name="Toilet15" parent="Ground" index="24" instance=ExtResource("7_efnym")]
+position = Vector2(2374, 6935)
+rotation = 1.5707964
+
+[node name="Toilet16" parent="Ground" index="25" instance=ExtResource("7_efnym")]
+position = Vector2(-154, 5009)
+
+[node name="Toilet17" parent="Ground" index="26" instance=ExtResource("7_efnym")]
+position = Vector2(-719, 5009)
+
+[node name="Toilet18" parent="Ground" index="27" instance=ExtResource("7_efnym")]
+position = Vector2(1662, 7346)
+
+[node name="Toilet19" parent="Ground" index="28" instance=ExtResource("7_efnym")]
+position = Vector2(421, 7330)
+
+[node name="Crate" parent="Ground" index="29" instance=ExtResource("8_yj2co")]
+position = Vector2(64, -480)
+
+[node name="Crate2" parent="Ground" index="30" instance=ExtResource("8_yj2co")]
+position = Vector2(1095, -480)
+
+[node name="Crate3" parent="Ground" index="31" instance=ExtResource("8_yj2co")]
+position = Vector2(1879, -466)
+
+[node name="Crate4" parent="Ground" index="32" instance=ExtResource("8_yj2co")]
+position = Vector2(3263, -480)
+
+[node name="Crate5" parent="Ground" index="33" instance=ExtResource("8_yj2co")]
+position = Vector2(5114, -474)
+
+[node name="Crate6" parent="Ground" index="34" instance=ExtResource("8_yj2co")]
+position = Vector2(7099, -440)
+
+[node name="Crate7" parent="Ground" index="35" instance=ExtResource("8_yj2co")]
+position = Vector2(8473, -449)
+
+[node name="Crate8" parent="Ground" index="36" instance=ExtResource("8_yj2co")]
+position = Vector2(8534, 819)
+rotation = 3.1415927
+
+[node name="Crate9" parent="Ground" index="37" instance=ExtResource("8_yj2co")]
+position = Vector2(7455, 842)
+rotation = 3.1415927
+
+[node name="Crate10" parent="Ground" index="38" instance=ExtResource("8_yj2co")]
+position = Vector2(6520, 2387)
+rotation = 3.1415927
+
+[node name="Crate11" parent="Ground" index="39" instance=ExtResource("8_yj2co")]
+position = Vector2(5566, 2351)
+rotation = 3.1415927
+
+[node name="Crate12" parent="Ground" index="40" instance=ExtResource("8_yj2co")]
+position = Vector2(4899, 851)
+rotation = 3.1415927
+
+[node name="Crate13" parent="Ground" index="41" instance=ExtResource("8_yj2co")]
+position = Vector2(3941, 869)
+rotation = 3.1415927
+
+[node name="Crate14" parent="Ground" index="42" instance=ExtResource("8_yj2co")]
+position = Vector2(2723, 2418)
+rotation = 3.1415927
+
+[node name="Crate15" parent="Ground" index="43" instance=ExtResource("8_yj2co")]
+position = Vector2(-319, 851)
+rotation = 3.1415927
+
+[node name="Crate16" parent="Ground" index="44" instance=ExtResource("8_yj2co")]
+position = Vector2(-2276, 851)
+rotation = 3.1415927
+
+[node name="Crate17" parent="Ground" index="45" instance=ExtResource("8_yj2co")]
+position = Vector2(-3402, 2353)
+rotation = 3.1415927
+
+[node name="Crate18" parent="Ground" index="46" instance=ExtResource("8_yj2co")]
+position = Vector2(-4272, 2365)
+rotation = 3.1415927
+
+[node name="Crate19" parent="Ground" index="47" instance=ExtResource("8_yj2co")]
+position = Vector2(-3438, -1217)
+
+[node name="Crate20" parent="Ground" index="48" instance=ExtResource("8_yj2co")]
+position = Vector2(-4308, -1205)
+
+[node name="SteamVent" parent="Ground" index="49" instance=ExtResource("9_efnym")]
+
+[node name="SteamVent2" parent="Ground" index="50" instance=ExtResource("9_efnym")]
+position = Vector2(2123, -51)
+
+[node name="SteamVent3" parent="Ground" index="51" instance=ExtResource("9_efnym")]
+position = Vector2(2537, 1444)
+
+[node name="SteamVent4" parent="Ground" index="52" instance=ExtResource("9_efnym")]
+position = Vector2(783, 2092)
+
+[node name="SteamVent5" parent="Ground" index="53" instance=ExtResource("9_efnym")]
+position = Vector2(742, 3217)
+
+[node name="SteamVent6" parent="Ground" index="54" instance=ExtResource("9_efnym")]
+position = Vector2(4465, -782)
+
+[node name="SteamVent7" parent="Ground" index="55" instance=ExtResource("9_efnym")]
+position = Vector2(7998, -802)
+
+[node name="SteamVent8" parent="Ground" index="56" instance=ExtResource("9_efnym")]
+position = Vector2(6294, -841)
+
+[node name="SteamVent9" parent="Ground" index="57" instance=ExtResource("9_efnym")]
+position = Vector2(6183, 168)
+
+[node name="SteamVent10" parent="Ground" index="58" instance=ExtResource("9_efnym")]
+position = Vector2(6183, 168)
+rotation = -0.012091596
+
+[node name="SteamVent11" parent="Ground" index="59" instance=ExtResource("9_efnym")]
+position = Vector2(3371.0005, -769)
+rotation = -0.7853982
+
+[node name="Items" parent="." index="4"]
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="Projectiles" parent="." index="5"]
+metadata/_edit_group_ = true
+
+[node name="Light" type="Node2D" parent="." index="6"]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Infrastructure" type="Sprite2D" parent="Light" index="0"]
+modulate = Color(1, 1, 1, 0.078431375)
+position = Vector2(6548, 191)
+scale = Vector2(1.752, 2.726944)
+texture = ExtResource("4_086xj")
+metadata/_edit_lock_ = true
+
+[node name="Fan" type="Node2D" parent="Light" index="1"]
+metadata/_edit_lock_ = true
+
+[node name="LightFanAnimation" parent="Light/Fan" index="0" instance=ExtResource("4_71x7e")]
+position = Vector2(3342, 157)
+metadata/_edit_lock_ = true
+
+[node name="LightFanAnimation4" parent="Light/Fan" index="1" instance=ExtResource("4_71x7e")]
+position = Vector2(1580, 183)
+metadata/_edit_lock_ = true
+
+[node name="LightFanAnimation5" parent="Light/Fan" index="2" instance=ExtResource("4_71x7e")]
+position = Vector2(-950, 157)
+metadata/_edit_lock_ = true
+
+[node name="LightFanAnimation6" parent="Light/Fan" index="3" instance=ExtResource("4_71x7e")]
+position = Vector2(-3070, 105)
+metadata/_edit_lock_ = true
+
+[node name="LightFanAnimation7" parent="Light/Fan" index="4" instance=ExtResource("4_71x7e")]
+position = Vector2(1454, 2462)
+metadata/_edit_lock_ = true
+
+[node name="LightFanAnimation8" parent="Light/Fan" index="5" instance=ExtResource("4_71x7e")]
+position = Vector2(1402, 4809)
+metadata/_edit_lock_ = true
+
+[node name="LightFanAnimation9" parent="Light/Fan" index="6" instance=ExtResource("4_71x7e")]
+position = Vector2(1341, 6650)
+metadata/_edit_lock_ = true
+
+[node name="LightFanAnimation2" parent="Light/Fan" index="7" instance=ExtResource("4_71x7e")]
+position = Vector2(5514, 157)
+metadata/_edit_lock_ = true
+
+[node name="LightFanAnimation3" parent="Light/Fan" index="8" instance=ExtResource("4_71x7e")]
+position = Vector2(7823, 216)
+metadata/_edit_lock_ = true
+
+[node name="Lattice" type="Sprite2D" parent="Light" index="2"]
+modulate = Color(1, 1, 1, 0.105882354)
+position = Vector2(7517.9995, 2311)
+scale = Vector2(2.1943521, 1.7331288)
+texture = ExtResource("6_x0st6")
+metadata/_edit_lock_ = true
+
+[node name="Lattice2" type="Sprite2D" parent="Light" index="3"]
+modulate = Color(1, 1, 1, 0.105882354)
+position = Vector2(4501.9995, 2295)
+scale = Vector2(2.1943521, 1.7331288)
+texture = ExtResource("6_x0st6")
+metadata/_edit_lock_ = true
+
+[node name="Lattice3" type="Sprite2D" parent="Light" index="4"]
+modulate = Color(1, 1, 1, 0.105882354)
+position = Vector2(-1850, 2338.0002)
+scale = Vector2(2.1943521, 1.7331288)
+texture = ExtResource("6_x0st6")
+metadata/_edit_lock_ = true
+
+[node name="Lattice5" type="Sprite2D" parent="Light" index="5"]
+modulate = Color(1, 1, 1, 0.105882354)
+position = Vector2(642, 8953.001)
+scale = Vector2(2.1943521, 1.7331288)
+texture = ExtResource("6_x0st6")
+metadata/_edit_lock_ = true
+
+[node name="Lattice4" type="Sprite2D" parent="Light" index="6"]
+modulate = Color(1, 1, 1, 0.105882354)
+position = Vector2(-755.00006, 3660)
+rotation = 1.5707964
+scale = Vector2(2.1943521, 1.7331288)
+texture = ExtResource("6_x0st6")
+metadata/_edit_lock_ = true
+
+[node name="Hole" type="Sprite2D" parent="Light" index="7"]
+modulate = Color(1, 1, 1, 0.13725491)
+position = Vector2(-6101, 636.99994)
+scale = Vector2(4.4013453, 4.4013453)
+texture = ExtResource("7_0kuad")
+metadata/_edit_lock_ = true
+
+[node name="WallLight" parent="Light" index="8" instance=ExtResource("8_tkhku")]
+position = Vector2(8041, -1240)
+rotation = 3.1415927
+metadata/_edit_lock_ = true
+
+[node name="WallLight2" parent="Light" index="9" instance=ExtResource("8_tkhku")]
+position = Vector2(4467, -1236)
+rotation = 3.1415927
+metadata/_edit_lock_ = true
+
+[node name="WallLight3" parent="Light" index="10" instance=ExtResource("8_tkhku")]
+position = Vector2(1130, -1231)
+rotation = 3.1415927
+metadata/_edit_lock_ = true
+
+[node name="WallLight4" parent="Light" index="11" instance=ExtResource("8_tkhku")]
+position = Vector2(-1969, -1215)
+rotation = 3.1415927
+metadata/_edit_lock_ = true
+
+[node name="WallLight5" parent="Light" index="12" instance=ExtResource("8_tkhku")]
+position = Vector2(-6352, -1258)
+rotation = 3.1415927
+metadata/_edit_lock_ = true
+
+[node name="WallLight6" parent="Light" index="13" instance=ExtResource("8_tkhku")]
+position = Vector2(-6320, 2425)
+metadata/_edit_lock_ = true
+
+[node name="WallLight7" parent="Light" index="14" instance=ExtResource("8_tkhku")]
+position = Vector2(-1455, 1060)
+rotation = 3.1415927
+metadata/_edit_lock_ = true
+
+[node name="WallLight8" parent="Light" index="15" instance=ExtResource("8_tkhku")]
+position = Vector2(2999, 1774)
+rotation = 1.5707964
+metadata/_edit_lock_ = true
+
+[node name="WallLight9" parent="Light" index="16" instance=ExtResource("8_tkhku")]
+position = Vector2(6121, 1828)
+rotation = 1.5707964
+metadata/_edit_lock_ = true
+
+[node name="WallLight10" parent="Light" index="17" instance=ExtResource("8_tkhku")]
+position = Vector2(9061, 1724)
+rotation = -1.5707964
+metadata/_edit_lock_ = true
+
+[node name="WallLight11" parent="Light" index="18" instance=ExtResource("8_tkhku")]
+position = Vector2(5978, 1832)
+rotation = -1.5707964
+metadata/_edit_lock_ = true
+
+[node name="WallLight12" parent="Light" index="19" instance=ExtResource("8_tkhku")]
+position = Vector2(2427, 4048)
+rotation = -1.5707964
+metadata/_edit_lock_ = true
+
+[node name="WallLight13" parent="Light" index="20" instance=ExtResource("8_tkhku")]
+position = Vector2(2453, 6360)
+rotation = -1.5707964
+metadata/_edit_lock_ = true
+
+[node name="WallLight14" parent="Light" index="21" instance=ExtResource("8_tkhku")]
+position = Vector2(2444, 8131)
+rotation = -1.5707964
+metadata/_edit_lock_ = true
+
+[node name="WallLight15" parent="Light" index="22" instance=ExtResource("8_tkhku")]
+position = Vector2(-863, 6203)
+rotation = 1.5707964
+metadata/_edit_lock_ = true
+
+[node name="WallLight16" parent="Light" index="23" instance=ExtResource("8_tkhku")]
+position = Vector2(-4788, 368)
+rotation = 1.5707964
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight" parent="Light" index="24" instance=ExtResource("9_7r4nv")]
+position = Vector2(-2942, -716)
+rotation = 1.5707964
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight2" parent="Light" index="25" instance=ExtResource("9_7r4nv")]
+position = Vector2(173, 1866.9999)
+rotation = 1.5707964
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight3" parent="Light" index="26" instance=ExtResource("9_7r4nv")]
+position = Vector2(173, 4020.9998)
+rotation = 1.5707964
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight4" parent="Light" index="27" instance=ExtResource("9_7r4nv")]
+position = Vector2(-901.00024, 8225)
+rotation = -1.5707963
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight5" parent="Light" index="28" instance=ExtResource("9_7r4nv")]
+position = Vector2(-1828, -173)
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight6" parent="Light" index="29" instance=ExtResource("9_7r4nv")]
+position = Vector2(578, -562)
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight7" parent="Light" index="30" instance=ExtResource("9_7r4nv")]
+position = Vector2(2609, -558)
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight8" parent="Light" index="31" instance=ExtResource("9_7r4nv")]
+position = Vector2(4591, -561.99994)
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight9" parent="Light" index="32" instance=ExtResource("9_7r4nv")]
+position = Vector2(7891, -566)
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight10" parent="Light" index="33" instance=ExtResource("9_7r4nv")]
+position = Vector2(7891, 934)
+rotation = -3.1415925
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight11" parent="Light" index="34" instance=ExtResource("9_7r4nv")]
+position = Vector2(5648, 956)
+rotation = -3.1415925
+metadata/_edit_lock_ = true
+
+[node name="SimpleLight12" parent="Light" index="35" instance=ExtResource("9_7r4nv")]
+position = Vector2(3526, 956.0001)
+rotation = -3.1415925
+metadata/_edit_lock_ = true
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="Light" index="36"]
+color = Color(0.69342947, 0.6934295, 0.69342935, 1)
+blend_mode = 1
+
+[node name="ExitArea" type="Area2D" parent="." index="7"]
+position = Vector2(9062, 1)
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" index="0"]
+shape = SubResource("RectangleShape2D_7r4nv")
+
+[node name="Player" parent="." index="8"]
+position = Vector2(8757, -3)
+rotation = 3.1415927
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="Player" index="9"]
+energy = 2.0
+texture = ExtResource("4_0kuad")
+texture_scale = 2.0
+
+[node name="Large" type="Sprite2D" parent="." index="10"]
+position = Vector2(246, 4602)
+texture = ExtResource("18_fp1p1")
+
+[node name="Line" type="Sprite2D" parent="." index="11"]
+position = Vector2(2455, 3176)
+texture = ExtResource("19_6xd85")
+
+[node name="Medium" type="Sprite2D" parent="." index="12"]
+position = Vector2(2443, 4719)
+texture = ExtResource("20_ynqn5")
+
+[node name="Small" type="Sprite2D" parent="." index="13"]
+position = Vector2(2442, 3471)
+texture = ExtResource("21_7me46")
+
+[node name="Small2" type="Sprite2D" parent="." index="14"]
+position = Vector2(224, 3924)
+texture = ExtResource("22_6x5su")
+
+[node name="Small3" type="Sprite2D" parent="." index="15"]
+position = Vector2(221, 4336)
+texture = ExtResource("23_x8a3u")
+
+[node name="Small4" type="Sprite2D" parent="." index="16"]
+position = Vector2(227, 3617)
+texture = ExtResource("24_on0fk")
+
+[node name="Spikes" type="Sprite2D" parent="." index="17"]
+position = Vector2(2447, 2874)
+texture = ExtResource("25_8nb5w")
+
+[connection signal="body_entered" from="ExitArea" to="." method="_on_exit_area_body_entered"]

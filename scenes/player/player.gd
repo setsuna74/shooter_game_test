@@ -59,3 +59,5 @@ func add_item(type:String):
 	elif type == "health":
 		Globals.health += 10
 	
+func hit():
+	Globals.health -= 10

@@ -9,7 +9,7 @@ radius = 58.137768
 [sub_resource type="CircleShape2D" id="CircleShape2D_08kc0"]
 radius = 563.99023
 
-[node name="Scout" type="CharacterBody2D" groups=["scouts"]]
+[node name="Scout" type="CharacterBody2D" groups=["Entity", "Scouts"]]
 collision_layer = 2
 collision_mask = 11
 script = ExtResource("1_ns734")
@@ -38,9 +38,14 @@ position = Vector2(120, -25)
 [node name="Marker2D2" type="Marker2D" parent="ShootPpsition"]
 position = Vector2(129, 10)
 
-[node name="Timer" type="Timer" parent="."]
-wait_time = 0.1
+[node name="ShootTimer" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="BeHarmTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
 
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
 [connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="BeHarmTimer" to="." method="_on_be_harm_timer_timeout"]

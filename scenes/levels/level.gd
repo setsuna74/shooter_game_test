@@ -9,7 +9,7 @@ class_name LevelParent
 func _ready() -> void:
 	for container in get_tree().get_nodes_in_group("Container"):
 		container.open.connect(_on_container_open)
-	for scout in get_tree().get_nodes_in_group("scouts"):
+	for scout in get_tree().get_nodes_in_group("Scouts"):
 		scout.laser.connect(_on_scout_laser)
 
 func _on_scout_laser(pos,dir):

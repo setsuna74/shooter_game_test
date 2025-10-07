@@ -125,7 +125,7 @@ position = Vector2(472, -754)
 position = Vector2(541.99994, 254)
 
 [node name="Scout" parent="Enemies" index="0" instance=ExtResource("16_x30qc")]
-position = Vector2(1003, 279)
+position = Vector2(1480, 554)
 
 [connection signal="player_entered" from="Ground/House" to="." method="_on_house_player_entered"]
 [connection signal="player_leaved" from="Ground/House" to="." method="_on_house_player_leaved"]
